@@ -1,0 +1,1379 @@
+#:kivy 1.10.1
+<Controlador>:
+    PantallaPrincipal:
+        name: "principal"
+    PantallaSecundaria1:
+        name: "secundaria"
+    PantallaSecundaria2:
+        name: "tercera"
+    PantallaSecundaria3:
+        name: "cuarta"
+        
+<PantallaPrincipal>
+    padding: 20
+    spacing: 20
+    canvas.before:
+        Color:
+            rgba: 0.820, 0.863, 0.898, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    GridLayout:
+        cols: 1
+        padding: 10
+        BoxLayout:
+            size_hint_y: None
+            orientation: "horizontal"
+            height: 70
+            padding: 10
+
+            canvas.before:
+                Color:
+                    rgba: 0.416, 0.624, 0.710, 1   
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15,]       
+            Label:
+                text: "BioBit"
+                font_name: "Tahoma"
+                bold: True
+                color: 1, 1, 1, 1
+                font_size: 32             
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+                padding_x: 10
+            Label:
+                id: uart_status
+                text: "UART: No conectado"
+                font_size: 14
+                size_hint_x: None
+                width: 220
+                halign: "right"
+                valign: "middle"
+                color: 1, 1, 1, 1
+                text_size: self.size
+
+
+        BoxLayout:
+            orientation: "horizontal"
+            padding: 20
+            spacing: 20
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.3
+                padding: 20
+                spacing: 20
+
+                canvas.before: 
+                    Color: 
+                        rgba: 0.416, 0.624, 0.710, 1 
+                    RoundedRectangle: 
+                        pos: self.pos 
+                        size: self.size 
+                        radius: [15,]
+
+
+
+                Button:
+                    text: "Cargar datos"
+                    font_name: "Tahoma"       
+                    color: 0.180, 0.290, 0.384,1
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+                    on_press: root.cargar_datos()
+
+                Button:
+                    text: "Configurar Dispositivo"
+                    font_name: "Tahoma"    
+                    color: 0.180, 0.290, 0.384,1   
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    halign: "left"
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+                    on_press: root.puertos()
+
+                Button:
+                    text: "Configurar UART"
+                    font_name: "Tahoma"
+                    color: 0.180, 0.290, 0.384,1
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+                    on_press: root.open_uart_config_popup()
+
+                Button:
+                    text: "Agregar paciente"
+                    color: 0.180, 0.290, 0.384,1
+                    font_name: "Tahoma"       
+                    font_size: 22
+                    bold: True
+                    halign: "left"
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+                    on_press: root.abrir_emergente()
+
+                Widget: 
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.7
+
+                canvas.before:
+                    Color:
+                        rgba: 0.941, 0.973, 1, 1   # azul con opacidad total
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [15,]
+
+                Label:
+                    text: "Pacientes:"
+                    font_name: "Tahoma"
+                    bold: True
+                    color: 0.180, 0.290, 0.384, 1
+                    font_size: 24           # más pequeño
+                    size_hint_y: None
+                    height: 40
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+                    padding_x: 30
+                    padding_y: 10
+
+                ScrollView:
+                    size_hint: 1, 1
+
+                    GridLayout:
+                        id: grid_rects
+                        cols: 2                  # número de columnas
+                        spacing: 10
+                        padding: 10
+                        size_hint_y: None        # necesario para scroll vertical
+                        row_default_height: 250
+                        row_force_default: True
+                        height: self.minimum_height  # el GridLayout se adapta al contenido
+
+                        BoxLayout:
+                            orientation: "vertical"
+                            spacing: 10
+                            padding: 10
+
+                            canvas.before:
+                                Color:
+                                    rgba: 0.416, 0.624, 0.710, 1   # color del borde/fondo
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [10,]  # esquinas redondeadas
+                            Label:
+                                text: "Nombre: Lionel Messi"
+                                bold: True
+                                size_hint_y: 0.5
+                                color: 0.180, 0.290, 0.384, 1
+                            
+                            BoxLayout:
+                                orientation: "vertical"
+                                spacing: 10
+                                padding: 10
+                                Label:
+                                    text: "Edad: 39"
+                                    font_size: 17  
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    color: 0.180, 0.290, 0.384, 1
+
+                                Label:
+                                    id: ox1
+                                    text: "Oxigenación: 99"
+                                    font_size: 17  
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    color: 0.180, 0.290, 0.384, 1
+
+                                Label:
+                                    id: pre1
+                                    text: "Presión: 120/80"
+                                    font_size: 17  
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    color: 0.180, 0.290, 0.384, 1
+
+                                Label:
+                                    id: pul1
+                                    text: "Pulso: 110 "
+                                    font_size: 17  
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    color: 0.180, 0.290, 0.384, 1
+                                
+                            Button:
+                                id: boton_info1
+                                text: "+ info"
+                                size_hint_y: 0.3
+                                background_normal: ""
+                                background_color: 0.640, 0.773, 0.851, 1
+                                on_press: root.mostrar_mas_informacion()
+                                halign: "left"
+                        BoxLayout:
+                            orientation: "vertical"
+                            spacing: 10
+                            padding: 10
+
+                            canvas.before:
+                                Color:
+                                    rgba: 0.416, 0.624, 0.710, 1   # color del borde/fondo
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [10,]  # esquinas redondeadas
+                            Label:
+                                text: "Nombre: Taylor Swift"
+                                bold: True
+                                size_hint_y: 0.5
+                                color: 0.180, 0.290, 0.384, 1
+                            
+                            BoxLayout:
+                                orientation: "vertical"
+                                spacing: 10
+                                padding: 10
+                                Label:
+                                    text: "Edad: 36"
+                                    font_size: 17  
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    color: 0.180, 0.290, 0.384, 1
+
+                                Label:
+                                    id: ox2
+                                    text: "Oxigenación: 99"
+                                    font_size: 17  
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    color: 0.180, 0.290, 0.384, 1
+
+                                Label:
+                                    id:pre2
+                                    text: "Presión: 120/80"
+                                    font_size: 17  
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    color: 0.180, 0.290, 0.384, 1
+
+                                Label:
+                                    id:pul2
+                                    text: "Pulso: 110 "
+                                    font_size: 17  
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    color: 0.180, 0.290, 0.384, 1
+                                
+                            Button:
+                                text: "+ info"
+                                size_hint_y: 0.3
+                                background_normal: ""
+                                background_color: 0.640, 0.773, 0.851, 1
+                                on_press: root.mostrar_mas_informacion2()
+                                halign: "left"
+
+                        BoxLayout:
+                            orientation: "vertical"
+                            spacing: 10
+                            padding: 10
+
+                            canvas.before:
+                                Color:
+                                    rgba: 0.416, 0.624, 0.710, 1   # color del borde/fondo
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [10,]  # esquinas redondeadas
+                            Label:
+                                text: "Nombre: Sabrina Carpenter"
+                                bold: True
+                                size_hint_y: 0.5
+                                color: 0.180, 0.290, 0.384, 1
+                            
+                            BoxLayout:
+                                orientation: "vertical"
+                                spacing: 10
+                                padding: 10
+                                Label:
+                                    text: "Edad: 28"
+                                    font_size: 17  
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    color: 0.180, 0.290, 0.384, 1
+
+                                Label:
+                                    id: ox3
+                                    text: "Oxigenación: 99"
+                                    font_size: 17  
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    color: 0.180, 0.290, 0.384, 1
+
+                                Label:
+                                    id: pre3
+                                    text: "Presión: 120/80"
+                                    font_size: 17  
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    color: 0.180, 0.290, 0.384, 1
+
+                                Label:
+                                    id: pul3
+                                    text: "Pulso: 110 "
+                                    font_size: 17  
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    color: 0.180, 0.290, 0.384, 1
+                                
+                            Button:
+                                text: "+ info"
+                                size_hint_y: 0.3
+                                background_normal: ""
+                                background_color: 0.640, 0.773, 0.851, 1
+                                on_press: root.mostrar_mas_informacion3()
+                                halign: "left"
+<VentanitaAlerta>:
+    title: "Alertas detectadas"
+    size_hint: 0.6, 0.6
+    background: ''
+    background_color: 0.15, 0.2, 0.3, 1
+    auto_dismiss: False
+
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 10
+        padding: 10
+
+        BoxLayout:   # 🔹 contenedor para las alertas
+            id: layout_alertas
+            orientation: 'vertical'
+            size_hint_y: 1
+            spacing: 10
+
+        Button:      # 🔹 fijo abajo
+            text: "Cerrar"
+            size_hint_y: None
+            height: 40
+            on_release: root.dismiss()
+            
+
+
+<ventanitaEmerg>:
+    title: "Agregar nuevo contacto"
+    size_hint: None, None
+    size: 500, 550
+    auto_dismiss: False
+    modal: True
+    
+    GridLayout:
+        cols: 1
+        Label:
+            text: "Ingrese nombre: "
+        TextInput:
+            id: name
+            multiline: False
+        GridLayout:
+            cols: 2
+            rows: 1   
+            
+            Button:
+                text: "Aceptar"
+                size_hint_y: None
+                height: 40
+                on_release: root.aceptar_nuevo_contacto(name.text) #Le paso lo que puse en el input
+            Button:
+                text: "Cerrar"
+                size_hint_y: None
+                height: 40
+                on_release: root.cerrar()
+
+
+
+<PantallaSecundaria1>:
+    padding: 20
+    spacing: 20
+    canvas.before:
+        Color:
+            rgba: 0.820, 0.863, 0.898, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    GridLayout:
+        cols: 1
+        padding: 10
+        BoxLayout:
+            size_hint_y: None
+            orientation: "horizontal"
+            height: 70
+            padding: 10
+
+            canvas.before:
+                Color:
+                    rgba: 0.416, 0.624, 0.710, 1   
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15,]       
+            Label:
+                text: "BioBit"
+                font_name: "Tahoma"
+                bold: True
+                color: 1, 1, 1, 1
+                font_size: 32             
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+                padding_x: 10
+
+
+        BoxLayout:
+            orientation: "horizontal"
+            padding: 20
+            spacing: 20
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.3
+                padding: 20
+                spacing: 20
+
+                canvas.before: 
+                    Color: 
+                        rgba: 0.416, 0.624, 0.710, 1 
+                    RoundedRectangle: 
+                        pos: self.pos 
+                        size: self.size 
+                        radius: [15,]
+
+                Button:
+                    text: "Menu Principal"
+                    font_name: "Tahoma"       
+                    color: 0.180, 0.290, 0.384,1
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+                    on_release: root.manager.ir_a("principal", "right")
+
+                Button:
+                    text: "Cargar datos"
+                    font_name: "Tahoma"       
+                    color: 0.180, 0.290, 0.384,1
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+                    on_press: root.alertas()
+
+                Button:
+                    text: "Configurar Dispositivo"
+                    font_name: "Tahoma"    
+                    color: 0.180, 0.290, 0.384,1   
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+
+
+
+                Widget: 
+
+
+            ScrollView:
+                size_hint: 1, 1
+
+                GridLayout:
+                    id: grid_rects
+                    cols: 1                  # número de columnas
+                    spacing: 10
+                    padding: 10
+                    #size_hint_y: None        # necesario para scroll vertical
+                    #row_default_height: 600
+                    #row_force_default: True
+                    #pos: self.pos
+                    size: self.size
+                    #height: self.minimum_height  # el GridLayout se adapta al contenido
+            
+                    BoxLayout:
+                        orientation: "vertical"
+                        spacing: 2  # menos espacio entre los Labels
+                        padding: 0
+                        canvas.before:
+                            Color:
+                                rgba: 0.941, 0.973, 1, 1   # azul con opacidad total
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [15,]
+                        AnchorLayout:
+                            anchor_y: 'top'
+                            GridLayout:
+                                cols: 1              # una sola columna
+                                size_hint_y: None
+                                height: self.minimum_height
+                                padding: 10
+                                spacing: 5
+                                Label:
+                                    text: "Lionel Messi"
+                                    font_size: 24
+                                    bold: True
+                                    color: 0.180,0.290,0.384,1
+                                    size_hint_y: None
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    text: "Edad: 39"
+                                    font_size: 20
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    color: 0.180,0.290,0.384,1
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User1Ox
+                                    text: "Oxigenación: 99"
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User1Pul
+                                    text: "Latidos por minuto: 121"
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User1Pre
+                                    text: "Presion: 110"
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User1Al
+                                    text: "Alertas: "
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User1Bat
+                                    text: "Bateria: "
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    size_hint_y: None
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User1Est
+                                    text: "Estado: en movimiento "
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    size_hint_y: None
+                                    height: self.texture_size[1]
+                        AnchorLayout:
+                            anchor_y: 'center'
+                            GraficoElectrardiograma1:
+
+
+<PantallaSecundaria2>:
+    padding: 20
+    spacing: 20
+    canvas.before:
+        Color:
+            rgba: 0.820, 0.863, 0.898, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    GridLayout:
+        cols: 1
+        padding: 10
+        BoxLayout:
+            size_hint_y: None
+            orientation: "horizontal"
+            height: 70
+            padding: 10
+
+            canvas.before:
+                Color:
+                    rgba: 0.416, 0.624, 0.710, 1   
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15,]       
+            Label:
+                text: "BioBit"
+                font_name: "Tahoma"
+                bold: True
+                color: 1, 1, 1, 1
+                font_size: 32             
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+                padding_x: 10
+
+
+        BoxLayout:
+            orientation: "horizontal"
+            padding: 20
+            spacing: 20
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.3
+                padding: 20
+                spacing: 20
+
+                canvas.before: 
+                    Color: 
+                        rgba: 0.416, 0.624, 0.710, 1 
+                    RoundedRectangle: 
+                        pos: self.pos 
+                        size: self.size 
+                        radius: [15,]
+
+                Button:
+                    text: "Menu Principal"
+                    font_name: "Tahoma"       
+                    color: 0.180, 0.290, 0.384,1
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+                    on_release: root.manager.ir_a("principal", "right")
+
+                Button:
+                    text: "Cargar datos"
+                    font_name: "Tahoma"       
+                    color: 0.180, 0.290, 0.384,1
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+                    
+
+                Button:
+                    text: "Configurar Dispositivo"
+                    font_name: "Tahoma"    
+                    color: 0.180, 0.290, 0.384,1   
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+
+
+                Widget: 
+
+
+            ScrollView:
+                size_hint: 1, 1
+
+                GridLayout:
+                    id: grid_rects
+                    cols: 1                  # número de columnas
+                    spacing: 10
+                    padding: 10
+                    #size_hint_y: None        # necesario para scroll vertical
+                    #row_default_height: 600
+                    #row_force_default: True
+                    #pos: self.pos
+                    size: self.size
+                    #height: self.minimum_height  # el GridLayout se adapta al contenido
+            
+                    BoxLayout:
+                        orientation: "vertical"
+                        spacing: 2  # menos espacio entre los Labels
+                        padding: 0
+                        canvas.before:
+                            Color:
+                                rgba: 0.941, 0.973, 1, 1   # azul con opacidad total
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [15,]
+                        AnchorLayout:
+                            anchor_y: 'top'
+                            GridLayout:
+                                cols: 1              # una sola columna
+                                size_hint_y: None
+                                height: self.minimum_height
+                                padding: 10
+                                spacing: 5
+                                Label:
+                                    text: "Taylor Swift"
+                                    font_size: 24
+                                    bold: True
+                                    color: 0.180,0.290,0.384,1
+                                    size_hint_y: None
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    text: "Edad: 35"
+                                    font_size: 20
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    color: 0.180,0.290,0.384,1
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User2Ox
+                                    text: "Oxigenación: 99"
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User2Pul
+                                    text: "Latidos por minuto: 121"
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User2Pre
+                                    text: "Presion: 110"
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User2Al
+                                    text: "Alertas: "
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User2Bat
+                                    text: "Bateria: "
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    size_hint_y: None
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User2Est
+                                    text: "Estado: en movimiento "
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    size_hint_y: None
+                                    height: self.texture_size[1]
+                        AnchorLayout:
+                            anchor_y: 'center'
+                            GraficoElectrardiograma2:
+
+
+<PantallaSecundaria3>:
+    padding: 20
+    spacing: 20
+    canvas.before:
+        Color:
+            rgba: 0.820, 0.863, 0.898, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    GridLayout:
+        cols: 1
+        padding: 10
+        BoxLayout:
+            size_hint_y: None
+            orientation: "horizontal"
+            height: 70
+            padding: 10
+
+            canvas.before:
+                Color:
+                    rgba: 0.416, 0.624, 0.710, 1   
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15,]       
+            Label:
+                text: "BioBit"
+                font_name: "Tahoma"
+                bold: True
+                color: 1, 1, 1, 1
+                font_size: 32             
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+                padding_x: 10
+
+
+        BoxLayout:
+            orientation: "horizontal"
+            padding: 20
+            spacing: 20
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.3
+                padding: 20
+                spacing: 20
+
+                canvas.before: 
+                    Color: 
+                        rgba: 0.416, 0.624, 0.710, 1 
+                    RoundedRectangle: 
+                        pos: self.pos 
+                        size: self.size 
+                        radius: [15,]
+
+                Button:
+                    text: "Menu Principal"
+                    font_name: "Tahoma"       
+                    color: 0.180, 0.290, 0.384,1
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+                    on_release: root.manager.ir_a("principal", "right")
+
+                Button:
+                    text: "Cargar datos"
+                    font_name: "Tahoma"       
+                    color: 0.180, 0.290, 0.384,1
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+                    
+
+                Button:
+                    text: "Configurar Dispositivo"
+                    font_name: "Tahoma"    
+                    color: 0.180, 0.290, 0.384,1   
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+
+
+
+                Widget: 
+
+
+            ScrollView:
+                size_hint: 1, 1
+
+                GridLayout:
+                    id: grid_rects
+                    cols: 1                  # número de columnas
+                    spacing: 10
+                    padding: 10
+                    #size_hint_y: None        # necesario para scroll vertical
+                    #row_default_height: 600
+                    #row_force_default: True
+                    #pos: self.pos
+                    size: self.size
+                    #height: self.minimum_height  # el GridLayout se adapta al contenido
+            
+                    BoxLayout:
+                        orientation: "vertical"
+                        spacing: 2  # menos espacio entre los Labels
+                        padding: 0
+                        canvas.before:
+                            Color:
+                                rgba: 0.941, 0.973, 1, 1   # azul con opacidad total
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [15,]
+                        AnchorLayout:
+                            anchor_y: 'top'
+                            GridLayout:
+                                cols: 1              # una sola columna
+                                size_hint_y: None
+                                height: self.minimum_height
+                                padding: 10
+                                spacing: 5
+                                Label:
+                                    text: "Sabrina Carpenter"
+                                    font_size: 30
+                                    bold: True
+                                    color: 0.180,0.290,0.384,1
+                                    size_hint_y: None
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    text: "Edad: 28"
+                                    font_size: 20
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    color: 0.180,0.290,0.384,1
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User3Ox
+                                    text: "Oxigenación: 99"
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User3Pul
+                                    text: "Latidos por minuto: 121"
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User3Pre
+                                    text: "Presion: 110"
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User3Al
+                                    text: "Alertas: "
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    size_hint_y: None
+                                    halign: "left"
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User3Bat
+                                    text: "Bateria: "
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    size_hint_y: None
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: User3Est
+                                    text: "Estado: en movimiento "
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    text_size: self.size[0]/1.07, self.size[1]
+                                    halign: "left"
+                                    size_hint_y: None
+                                    height: self.texture_size[1]
+                        AnchorLayout:
+                            anchor_y: 'center'
+                            GraficoElectrardiograma3:
+
+<VentanaGrafico>:
+    title: "Gráfico de Temperatura"
+    size_hint: 0.8, 0.8
+    auto_dismiss: True
+    GraficoTemperatura:
+
+
+<ventanitaPanico>:
+    title: "Panico"
+    size_hint: 0.6, 0.6
+    background: ''
+    background_color: 0.15, 0.2, 0.3, 1
+    auto_dismiss: False
+
+    BoxLayout:
+        orientation: "vertical"
+        Label:
+            text: "Se notifica un paciente en problemas"
+        Button:
+            text: "Cerrar"
+            font_size: 18
+            on_release: root.cerrar()
+
+
+<ventanitaPuerto>:
+    title: "Configuración de puerto serie"
+    size_hint: None, None
+    size: 1100, 700
+    auto_dismiss: False
+    modal: True
+
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 20
+        padding: 30
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+        Label:
+            text: "Configuración general"
+            font_size: 26
+            halign: "center"
+            size_hint_y: None
+            height: 40
+
+        # Campos WiFi
+        BoxLayout:
+            orientation: 'vertical'
+            spacing: 10
+            Label:
+                text: "Nombre de WiFi:"
+                font_size: 20
+                halign: "center"
+            TextInput:
+                id: wifi_nombre
+                text: root.wifi_nombre
+                multiline: False
+                font_size: 18
+                size_hint_y: None
+                height: 40
+                on_text: root.wifi_nombre = self.text
+
+            Label:
+                text: "Contraseña:"
+                font_size: 20
+                halign: "center"
+            TextInput:
+                id: wifi_contra
+                text: root.wifi_contra
+                multiline: False
+                password: True
+                font_size: 18
+                size_hint_y: None
+                height: 40
+                on_text: root.wifi_contra = self.text
+
+        # Dropdown dispositivos
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 15
+            size_hint_y: None
+            height: 50
+            Label:
+                text: "Seleccioná un dispositivo:"
+                font_size: 20
+            Spinner:
+                id: spinner_dispositivo
+                text: "Elegir dispositivo"
+                values: ["Dispositivo 1", "Dispositivo 2", "Dispositivo 3"]
+                font_size: 18
+                on_text: root.dispositivo = self.text
+
+        # Tiempo de transmisión (TextInput centrado)
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 15
+            size_hint_y: None
+            height: 50
+
+            Label:
+                text: "Tiempo de transmisión en segundos:"
+                font_size: 20
+
+            TextInput:
+                id: tiempo_transmision
+                text: root.opcion_extra
+                hint_text: "Seleccionar tiempo de transmisión"
+                multiline: False
+                font_size: 18
+                size_hint_x: 0.5
+                pos_hint: {"center_x": 0.5}  # 🔹 Esto centra horizontalmente
+                on_text: root.opcion_extra = self.text
+
+        # Switch periféricos
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 15
+            size_hint_y: None
+            height: 50
+            Label:
+                text: "Periféricos encendidos:"
+                font_size: 20
+            Switch:
+                id: switch_perifericos
+                active: root.periferico_on
+                on_active: root.periferico_on = self.active
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 20
+            size_hint_y: None
+            height: 50
+            Label:
+                id: label_trama
+                text: "Esperando datos..."
+                size_hint_y: None
+                height: 40
+                font_size: "16sp"
+
+            # Configurar UART button removed from popup — configured from main screen
+            Label:
+                id: label_status
+                text: "No conectado"
+                size_hint_y: None
+                height: 40
+                font_size: "18sp"
+        
+
+        # Botones
+        BoxLayout:
+            orientation: 'horizontal'
+            spacing: 20
+            size_hint_y: None
+            height: 50
+            Button:
+                text: "Aceptar"
+                font_size: 18
+                on_release: root.guardar_datos()
+            Button:
+                text: "Cerrar"
+                font_size: 18
+                on_release: root.cerrar()
+
+            
+
+<DeviceDetail@BoxLayout>:
+    padding: 20
+    spacing: 20
+    canvas.before:
+        Color:
+            rgba: 0.820, 0.863, 0.898, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    GridLayout:
+        cols: 1
+        padding: 10
+        BoxLayout:
+            size_hint_y: None
+            orientation: "horizontal"
+            height: 70
+            padding: 10
+
+            canvas.before:
+                Color:
+                    rgba: 0.416, 0.624, 0.710, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15,]
+            Label:
+                text: 'BioBit'
+                font_name: "Tahoma"
+                bold: True
+                color: 1, 1, 1, 1
+                font_size: 32
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+
+        BoxLayout:
+            orientation: "horizontal"
+            padding: 20
+            spacing: 20
+
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_x: 0.3
+                padding: 20
+                spacing: 20
+
+                canvas.before:
+                    Color:
+                        rgba: 0.416, 0.624, 0.710, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [15,]
+
+                Button:
+                    text: "Menu Principal"
+                    font_name: "Tahoma"
+                    color: 0.180, 0.290, 0.384,1
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+                    on_release: app.root.ir_a("principal", "right")
+
+                Button:
+                    text: "Cargar datos"
+                    font_name: "Tahoma"
+                    color: 0.180, 0.290, 0.384,1
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+                    on_press: root.alertas()
+
+                Button:
+                    text: "Configurar Dispositivo"
+                    font_name: "Tahoma"
+                    color: 0.180, 0.290, 0.384,1
+                    font_size: 22
+                    bold: True
+                    size_hint_y: None
+                    height: 50
+                    background_normal: ""
+                    background_color: 0.640, 0.773, 0.851, 1
+
+                Widget:
+
+            ScrollView:
+                size_hint: 1, 1
+
+                GridLayout:
+                    cols: 1
+                    size: self.size
+                    padding: 10
+
+                    BoxLayout:
+                        orientation: "vertical"
+                        spacing: 2
+                        padding: 0
+                        canvas.before:
+                            Color:
+                                rgba: 0.941, 0.973, 1, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [15,]
+                        AnchorLayout:
+                            anchor_y: 'top'
+                            GridLayout:
+                                cols: 1
+                                size_hint_y: None
+                                height: self.minimum_height
+                                padding: 10
+                                spacing: 5
+                                Label:
+                                    id: name_label_screen
+                                    text: 'Nombre'
+                                    font_size: 24
+                                    bold: True
+                                    color: 0.180,0.290,0.384,1
+                                    size_hint_y: None
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: lbl_age
+                                    text: 'Edad: 30'
+                                    font_size: 20
+                                    size_hint_y: None
+                                    halign: 'left'
+                                    color: 0.180,0.290,0.384,1
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: lbl_ox
+                                    text: 'Oxigenación: --'
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    size_hint_y: None
+                                    halign: 'left'
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: lbl_pul
+                                    text: 'Latidos por minuto: --'
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    size_hint_y: None
+                                    halign: 'left'
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: lbl_pre
+                                    text: 'Presion: --'
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    size_hint_y: None
+                                    halign: 'left'
+                                    height: self.texture_size[1]
+
+                                Label:
+                                    id: lbl_bat
+                                    text: 'Bateria: --'
+                                    font_size: 20
+                                    color: 0.180,0.290,0.384,1
+                                    size_hint_y: None
+                                    halign: 'left'
+                                    height: self.texture_size[1]
+
+                        AnchorLayout:
+                            anchor_y: 'center'
+                            id: graph_container
+
