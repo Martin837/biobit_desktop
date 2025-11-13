@@ -390,6 +390,9 @@
         TextInput:
             id: name
             multiline: False
+        TextInput:
+            id: edad
+            multiline: False
         GridLayout:
             cols: 2
             rows: 1   
@@ -398,7 +401,7 @@
                 text: "Aceptar"
                 size_hint_y: None
                 height: 40
-                on_release: root.aceptar_nuevo_contacto(name.text) #Le paso lo que puse en el input
+                on_release: root.aceptar_nuevo_contacto(name.text, edad.text) #Le paso lo que puse en el input
             Button:
                 text: "Cerrar"
                 size_hint_y: None
@@ -475,29 +478,6 @@
                     background_color: 0.640, 0.773, 0.851, 1
                     on_release: root.manager.ir_a("principal", "right")
 
-                Button:
-                    text: "Cargar datos"
-                    font_name: "Tahoma"       
-                    color: 0.180, 0.290, 0.384,1
-                    font_size: 22
-                    bold: True
-                    size_hint_y: None
-                    height: 50
-                    background_normal: ""
-                    background_color: 0.640, 0.773, 0.851, 1
-                    on_press: root.alertas()
-
-                Button:
-                    text: "Configurar Dispositivo"
-                    font_name: "Tahoma"    
-                    color: 0.180, 0.290, 0.384,1   
-                    font_size: 22
-                    bold: True
-                    size_hint_y: None
-                    height: 50
-                    background_normal: ""
-                    background_color: 0.640, 0.773, 0.851, 1
-
 
 
                 Widget: 
@@ -538,7 +518,7 @@
                                 padding: 10
                                 spacing: 5
                                 Label:
-                                    text: "Lionel Messi"
+                                    text: "Araceli"
                                     font_size: 24
                                     bold: True
                                     color: 0.180,0.290,0.384,1
@@ -546,7 +526,7 @@
                                     height: self.texture_size[1]
 
                                 Label:
-                                    text: "Edad: 39"
+                                    text: "Edad: 18"
                                     font_size: 20
                                     text_size: self.size[0]/1.07, self.size[1]
                                     size_hint_y: None
@@ -567,16 +547,6 @@
                                 Label:
                                     id: User1Pul
                                     text: "Latidos por minuto: 121"
-                                    font_size: 20
-                                    color: 0.180,0.290,0.384,1
-                                    text_size: self.size[0]/1.07, self.size[1]
-                                    size_hint_y: None
-                                    halign: "left"
-                                    height: self.texture_size[1]
-
-                                Label:
-                                    id: User1Pre
-                                    text: "Presion: 110"
                                     font_size: 20
                                     color: 0.180,0.290,0.384,1
                                     text_size: self.size[0]/1.07, self.size[1]
@@ -686,29 +656,6 @@
                     background_color: 0.640, 0.773, 0.851, 1
                     on_release: root.manager.ir_a("principal", "right")
 
-                Button:
-                    text: "Cargar datos"
-                    font_name: "Tahoma"       
-                    color: 0.180, 0.290, 0.384,1
-                    font_size: 22
-                    bold: True
-                    size_hint_y: None
-                    height: 50
-                    background_normal: ""
-                    background_color: 0.640, 0.773, 0.851, 1
-                    
-
-                Button:
-                    text: "Configurar Dispositivo"
-                    font_name: "Tahoma"    
-                    color: 0.180, 0.290, 0.384,1   
-                    font_size: 22
-                    bold: True
-                    size_hint_y: None
-                    height: 50
-                    background_normal: ""
-                    background_color: 0.640, 0.773, 0.851, 1
-
 
                 Widget: 
 
@@ -748,7 +695,7 @@
                                 padding: 10
                                 spacing: 5
                                 Label:
-                                    text: "Taylor Swift"
+                                    text: "Martín"
                                     font_size: 24
                                     bold: True
                                     color: 0.180,0.290,0.384,1
@@ -756,7 +703,7 @@
                                     height: self.texture_size[1]
 
                                 Label:
-                                    text: "Edad: 35"
+                                    text: "Edad: 19"
                                     font_size: 20
                                     text_size: self.size[0]/1.07, self.size[1]
                                     size_hint_y: None
@@ -777,16 +724,6 @@
                                 Label:
                                     id: User2Pul
                                     text: "Latidos por minuto: 121"
-                                    font_size: 20
-                                    color: 0.180,0.290,0.384,1
-                                    text_size: self.size[0]/1.07, self.size[1]
-                                    size_hint_y: None
-                                    halign: "left"
-                                    height: self.texture_size[1]
-
-                                Label:
-                                    id: User2Pre
-                                    text: "Presion: 110"
                                     font_size: 20
                                     color: 0.180,0.290,0.384,1
                                     text_size: self.size[0]/1.07, self.size[1]
@@ -896,31 +833,6 @@
                     background_color: 0.640, 0.773, 0.851, 1
                     on_release: root.manager.ir_a("principal", "right")
 
-                Button:
-                    text: "Cargar datos"
-                    font_name: "Tahoma"       
-                    color: 0.180, 0.290, 0.384,1
-                    font_size: 22
-                    bold: True
-                    size_hint_y: None
-                    height: 50
-                    background_normal: ""
-                    background_color: 0.640, 0.773, 0.851, 1
-                    
-
-                Button:
-                    text: "Configurar Dispositivo"
-                    font_name: "Tahoma"    
-                    color: 0.180, 0.290, 0.384,1   
-                    font_size: 22
-                    bold: True
-                    size_hint_y: None
-                    height: 50
-                    background_normal: ""
-                    background_color: 0.640, 0.773, 0.851, 1
-
-
-
                 Widget: 
 
 
@@ -959,7 +871,7 @@
                                 padding: 10
                                 spacing: 5
                                 Label:
-                                    text: "Sabrina Carpenter"
+                                    text: "Generador"
                                     font_size: 30
                                     bold: True
                                     color: 0.180,0.290,0.384,1
@@ -967,7 +879,7 @@
                                     height: self.texture_size[1]
 
                                 Label:
-                                    text: "Edad: 28"
+                                    text: "Edad: -"
                                     font_size: 20
                                     text_size: self.size[0]/1.07, self.size[1]
                                     size_hint_y: None
@@ -988,16 +900,6 @@
                                 Label:
                                     id: User3Pul
                                     text: "Latidos por minuto: 121"
-                                    font_size: 20
-                                    color: 0.180,0.290,0.384,1
-                                    text_size: self.size[0]/1.07, self.size[1]
-                                    size_hint_y: None
-                                    halign: "left"
-                                    height: self.texture_size[1]
-
-                                Label:
-                                    id: User3Pre
-                                    text: "Presion: 110"
                                     font_size: 20
                                     color: 0.180,0.290,0.384,1
                                     text_size: self.size[0]/1.07, self.size[1]
@@ -1027,7 +929,7 @@
 
                                 Label:
                                     id: User3Est
-                                    text: "Estado: en movimiento "
+                                    text: "Estado: - "
                                     font_size: 20
                                     color: 0.180,0.290,0.384,1
                                     text_size: self.size[0]/1.07, self.size[1]
@@ -1147,7 +1049,7 @@
                 multiline: False
                 font_size: 18
                 size_hint_x: 0.5
-                pos_hint: {"center_x": 0.5}  # 🔹 Esto centra horizontalmente
+                pos_hint: {"center_x": 0.5}
                 on_text: root.opcion_extra = self.text
 
         # Switch periféricos
@@ -1163,26 +1065,6 @@
                 id: switch_perifericos
                 active: root.periferico_on
                 on_active: root.periferico_on = self.active
-        BoxLayout:
-            orientation: 'horizontal'
-            spacing: 20
-            size_hint_y: None
-            height: 50
-            Label:
-                id: label_trama
-                text: "Esperando datos..."
-                size_hint_y: None
-                height: 40
-                font_size: "16sp"
-
-            # Configurar UART button removed from popup — configured from main screen
-            Label:
-                id: label_status
-                text: "No conectado"
-                size_hint_y: None
-                height: 40
-                font_size: "18sp"
-        
 
         # Botones
         BoxLayout:
@@ -1267,29 +1149,6 @@
                     background_color: 0.640, 0.773, 0.851, 1
                     on_release: app.root.ir_a("principal", "right")
 
-                Button:
-                    text: "Cargar datos"
-                    font_name: "Tahoma"
-                    color: 0.180, 0.290, 0.384,1
-                    font_size: 22
-                    bold: True
-                    size_hint_y: None
-                    height: 50
-                    background_normal: ""
-                    background_color: 0.640, 0.773, 0.851, 1
-                    on_press: root.alertas()
-
-                Button:
-                    text: "Configurar Dispositivo"
-                    font_name: "Tahoma"
-                    color: 0.180, 0.290, 0.384,1
-                    font_size: 22
-                    bold: True
-                    size_hint_y: None
-                    height: 50
-                    background_normal: ""
-                    background_color: 0.640, 0.773, 0.851, 1
-
                 Widget:
 
             ScrollView:
@@ -1349,15 +1208,6 @@
                                 Label:
                                     id: lbl_pul
                                     text: 'Latidos por minuto: --'
-                                    font_size: 20
-                                    color: 0.180,0.290,0.384,1
-                                    size_hint_y: None
-                                    halign: 'left'
-                                    height: self.texture_size[1]
-
-                                Label:
-                                    id: lbl_pre
-                                    text: 'Presion: --'
                                     font_size: 20
                                     color: 0.180,0.290,0.384,1
                                     size_hint_y: None

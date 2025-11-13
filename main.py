@@ -243,7 +243,7 @@ class PantallaPrincipal(Screen):
         def is_open(self):
             return self._ser is not None and getattr(self._ser, 'is_open', False)
 
-    def agregar_chabon(self, nombre, device_id=None):
+    def agregar_chabon(self, nombre, device_id=None, edad='-'):
         # assign device_id automatically if not provided: choose smallest positive int >=1 not used
         try:
             if device_id is None:
@@ -283,7 +283,7 @@ class PantallaPrincipal(Screen):
 
         # Labels del chabón (keep references so we can update them later for dynamic devices)
         name_label = Label(text=f"Nombre: {nombre}", bold=True, size_hint_y=0.5, halign="left", color=(0.180, 0.290, 0.384, 1))
-        age_label = Label(text="Edad: 30", font_size=15, size_hint_y=0.2, halign="left", color=(0.180, 0.290, 0.384, 1))
+        age_label = Label(text=f"Edad: {edad}", font_size=15, size_hint_y=0.2, halign="left", color=(0.180, 0.290, 0.384, 1))
         ox_label = Label(text="Oxigenación: 99", font_size=15, size_hint_y=0.2, halign="left", color=(0.180, 0.290, 0.384, 1))
         pre_label = Label(text="Presión: 120/80", font_size=15, size_hint_y=0.2, halign="left", color=(0.180, 0.290, 0.384, 1))
         pul_label = Label(text="Pulso: 70", font_size=15, size_hint_y=0.2, halign='left', color=(0.180, 0.290, 0.384, 1))
@@ -1297,7 +1297,7 @@ class ventanitaEmerg(Popup):
         super().__init__(**kwargs)
         self.padre = padre
 
-    def aceptar_nuevo_contacto(self, nombre):
+    def aceptar_nuevo_contacto(self, nombre, edad):
             if nombre.strip() != "":
                 self.padre.agregar_chabon(nombre)
             self.dismiss()
