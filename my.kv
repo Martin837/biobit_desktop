@@ -181,7 +181,7 @@
                                     size: self.size
                                     radius: [10,]  # esquinas redondeadas
                             Label:
-                                text: "Nombre: Lionel Messi"
+                                text: "Nombre: Araceli"
                                 bold: True
                                 size_hint_y: 0.5
                                 color: 0.180, 0.290, 0.384, 1
@@ -191,7 +191,7 @@
                                 spacing: 10
                                 padding: 10
                                 Label:
-                                    text: "Edad: 39"
+                                    text: "Edad: 18"
                                     font_size: 17  
                                     text_size: self.size[0]/1.07, self.size[1]
                                     halign: "left"
@@ -200,14 +200,6 @@
                                 Label:
                                     id: ox1
                                     text: "Oxigenación: 99"
-                                    font_size: 17  
-                                    text_size: self.size[0]/1.07, self.size[1]
-                                    halign: "left"
-                                    color: 0.180, 0.290, 0.384, 1
-
-                                Label:
-                                    id: pre1
-                                    text: "Presión: 120/80"
                                     font_size: 17  
                                     text_size: self.size[0]/1.07, self.size[1]
                                     halign: "left"
@@ -242,7 +234,7 @@
                                     size: self.size
                                     radius: [10,]  # esquinas redondeadas
                             Label:
-                                text: "Nombre: Taylor Swift"
+                                text: "Nombre: Martín"
                                 bold: True
                                 size_hint_y: 0.5
                                 color: 0.180, 0.290, 0.384, 1
@@ -252,7 +244,7 @@
                                 spacing: 10
                                 padding: 10
                                 Label:
-                                    text: "Edad: 36"
+                                    text: "Edad: 19"
                                     font_size: 17  
                                     text_size: self.size[0]/1.07, self.size[1]
                                     halign: "left"
@@ -266,13 +258,6 @@
                                     halign: "left"
                                     color: 0.180, 0.290, 0.384, 1
 
-                                Label:
-                                    id:pre2
-                                    text: "Presión: 120/80"
-                                    font_size: 17  
-                                    text_size: self.size[0]/1.07, self.size[1]
-                                    halign: "left"
-                                    color: 0.180, 0.290, 0.384, 1
 
                                 Label:
                                     id:pul2
@@ -303,7 +288,7 @@
                                     size: self.size
                                     radius: [10,]  # esquinas redondeadas
                             Label:
-                                text: "Nombre: Sabrina Carpenter"
+                                text: "Nombre: Generador"
                                 bold: True
                                 size_hint_y: 0.5
                                 color: 0.180, 0.290, 0.384, 1
@@ -313,7 +298,7 @@
                                 spacing: 10
                                 padding: 10
                                 Label:
-                                    text: "Edad: 28"
+                                    text: "Edad: -"
                                     font_size: 17  
                                     text_size: self.size[0]/1.07, self.size[1]
                                     halign: "left"
@@ -322,14 +307,6 @@
                                 Label:
                                     id: ox3
                                     text: "Oxigenación: 99"
-                                    font_size: 17  
-                                    text_size: self.size[0]/1.07, self.size[1]
-                                    halign: "left"
-                                    color: 0.180, 0.290, 0.384, 1
-
-                                Label:
-                                    id: pre3
-                                    text: "Presión: 120/80"
                                     font_size: 17  
                                     text_size: self.size[0]/1.07, self.size[1]
                                     halign: "left"
@@ -390,6 +367,8 @@
         TextInput:
             id: name
             multiline: False
+        Label:
+            text: "Ingrese edad: "
         TextInput:
             id: edad
             multiline: False

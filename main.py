@@ -25,6 +25,7 @@ import csv
 import neurokit2 as nk
 import tensorflow as tf
 from kivy.core.audio import SoundLoader
+import numpy as np
 
 
 def compute_heart_rate_from_adc(adc_samples):
@@ -559,7 +560,7 @@ MENSAJES_ALERTA = {
     18: "Bradicardia severa"
 }
 
-class ventanitaAlerta(Popup):
+class ventanitaAlerta(Popup): #TODO ADD ID TO THIS
     def __init__(self, padre=None, **kwargs):
         super().__init__(**kwargs)
         self.padre = padre
@@ -569,17 +570,16 @@ class ventanitaAlerta(Popup):
         if not self.padre.alerta_dispositivo1:
             layout.add_widget(Label(text="No hay alertas"))
         else:
-            for alerta_id in self.padre.alerta_dispositivo1:
-                mensaje = MENSAJES_ALERTA.get(alerta_id, "Alerta desconocida")
-                layout.add_widget(Label(text=f"Alerta {alerta_id}: {mensaje}", font_size=18))
-                if alerta_id >= 4 and alerta_id <= 8:
-                    sound = SoundLoader.load('yellow.mp3')
-                    if sound:
-                        sound.play()
-                elif alerta_id > 8:
-                    sound = SoundLoader.load('yellow.mp3')
-                    if sound:
-                        sound.play()
+            mensaje = MENSAJES_ALERTA.get(self.padre.alerta_dispositivo1, "Alerta desconocida")
+            layout.add_widget(Label(text=f"Alerta {self.padre.alerta_dispositivo1}: {mensaje}", font_size=18))
+            if self.padre.alerta_dispositivo1 >= 4 and self.padre.alerta_dispositivo1 <= 8:
+                sound = SoundLoader.load('yellow.mp3')
+                if sound:
+                    sound.play()
+            elif self.padre.alerta_dispositivo1 > 8:
+                sound = SoundLoader.load('red.mp3')
+                if sound:
+                    sound.play()
     def cerrar(self, *args):
         self.dismiss()
 
@@ -868,7 +868,6 @@ class ventanitaPuerto(Popup):
         print(trama)
 
     def _update_label(self, trama):
-        self.ids.label_trama.text = f"Trama: {trama}"
         with open("tramas_guardadas.txt", "a") as f:
             f.write(trama + "\n")
 
@@ -915,35 +914,59 @@ class ventanitaPuerto(Popup):
                     popup.open()
                 except Exception:
                     pass
+            
+            #TODO Here put the pulse function
+            hr, cleaned_ecg = compute_heart_rate_from_adc(adc)
+            if math.isnan(hr):
+                hr = 0
 
             # update UI fields (oxygen/battery) and graphs, and store ADC samples per-device
             app = App.get_running_app()
             if isinstance(device_id, int):
+                if ox <= 90 and ox > 88:
+                    if self.alerta_dispositivo1 != 13:
+                        self.alerta_dispositivo1 = 13
+                        popup = ventanitaAlerta(padre = self)
+                        popup.open()      
+                elif ox <= 88:
+                    if self.alerta_dispositivo1 != 14:
+                        self.alerta_dispositivo1 = 14
+                        popup = ventanitaAlerta(padre = self)
+                        popup.open()
+                
+                if hr >= 130 and hr < 180:
+                    if self.alerta_dispositivo1 != 15:
+                        self.alerta_dispositivo1 = 15
+                        popup = ventanitaAlerta(padre = self)
+                        popup.open()
+                elif hr >= 180:
+                    if self.alerta_dispositivo1 != 16:
+                        self.alerta_dispositivo1 = 16
+                        popup = ventanitaAlerta(padre = self)
+                        popup.open()
+                
+                if hr <= 40 and hr > 30:
+                    if self.alerta_dispositivo1 != 17:
+                        self.alerta_dispositivo1 = 17
+                        popup = ventanitaAlerta(padre = self)
+                        popup.open()
+                elif hr <= 30:
+                    if self.alerta_dispositivo1 != 18:
+                        self.alerta_dispositivo1 = 18
+                        popup = ventanitaAlerta(padre = self)
+                        popup.open()
                 try:
                     # First try dynamic UI mapping
                     mapped = DEVICE_UI_MAP.get(device_id)
                     if mapped:
                         # Prefer updating the box-attached widgets (stored on the box) to ensure the card updates
-                        try:
-                            box = mapped.get('box')
-                            if box is not None:
-                                if hasattr(box, 'ox_label') and ox is not None:
-                                    try:
-                                        box.ox_label.text = f"Oxigenación: {ox}"
-                                    except Exception:
-                                        pass
-                                if hasattr(box, 'pulse_label') and ox is not None:
-                                    try:
-                                        box.pulse_label.text = f"Pulso: {ox}"
-                                    except Exception:
-                                        pass
-                                if hasattr(box, 'pressure_label') and ox is not None:
-                                    try:
-                                        box.pressure_label.text = f"Presión: {ox}"
-                                    except Exception:
-                                        pass
-                        except Exception:
-                            pass
+                        box = mapped.get('box')
+                        if box is not None:
+                            if hasattr(box, 'ox_label') and ox is not None:
+                                box.ox_label.text = f"Oxigenación: {ox}%"
+                            if hasattr(box, 'pulse_label') and hr is not None:
+                                box.pulse_label.text = f"Pulso: {hr}"
+                        
                         # also update any explicitly stored widget refs for compatibility
                         try:
                             ox_widget = mapped.get('principal_ox')
@@ -957,12 +980,6 @@ class ventanitaPuerto(Popup):
                                 pulse_widget.text = f"Pulso: {ox}"
                         except Exception:
                             pass
-                        try:
-                            pressure_widget = mapped.get('principal_pressure')
-                            if pressure_widget and ox is not None:
-                                pressure_widget.text = f"Presión: {ox}"
-                        except Exception:
-                            pass
                     else:
                         # fallback to hardcoded ids for first three devices to preserve existing behaviour
                         if hasattr(app, 'root') and app.root:
@@ -974,18 +991,26 @@ class ventanitaPuerto(Popup):
                                     principal.ids['ox2'].text = f"Oxigenación: {ox}"
                                 elif device_id == 3 and ox is not None:
                                     principal.ids['ox3'].text = f"Oxigenación: {ox}"
+                                
+                                match device_id:
+                                    case 1:
+                                        principal.ids['pul1'].text = f"pulso: {hr}"
+                                    case 2:
+                                        principal.ids['pul2'].text = f"pulso: {hr}"
+                                    case 3:
+                                        principal.ids['pul3'].text = f"pulso: {hr}"
                             except Exception:
                                 pass
 
                             # update secondary screens for the first three devices
                             try:
                                 screen_map = {
-                                    1: ('secundaria', 'User1Bat', 'User1Ox'),
-                                    2: ('tercera', 'User2Bat', 'User2Ox'),
-                                    3: ('cuarta', 'User3Bat', 'User3Ox'),
+                                    1: ('secundaria', 'User1Bat', 'User1Ox', 'User1Pul'),
+                                    2: ('tercera', 'User2Bat', 'User2Ox', 'User2Pul'),
+                                    3: ('cuarta', 'User3Bat', 'User3Ox', 'User3Pul'),
                                 }
                                 if device_id in screen_map:
-                                    screen_name, bat_id, ox_id2 = screen_map[device_id]
+                                    screen_name, bat_id, ox_id2, pul = screen_map[device_id]
                                     screen = app.root.get_screen(screen_name)
                                     if bat is not None:
                                         try:
@@ -994,9 +1019,11 @@ class ventanitaPuerto(Popup):
                                             pass
                                     if ox is not None:
                                         try:
-                                            screen.ids[ox_id2].text = f"Oxigenación: {ox}"
+                                            screen.ids[ox_id2].text = f"Oxigenación: {ox}%"
                                         except Exception:
                                             pass
+                                    if hr is not None:
+                                        screen.ids[pul].text = f"Pulso: {hr}"
                             except Exception:
                                 pass
 
@@ -1020,7 +1047,35 @@ class ventanitaPuerto(Popup):
                         print(f"Received {len(adc)} samples for device {device_id}")
                         # compute heart rate from ADC using NeuroKit2 (sampling rate 128 Hz)
 
-                        hr, cleaned_ecg = compute_heart_rate_from_adc(adc) #! HERE HR
+                        adc = nk.ecg_clean(adc, sampling_rate = 128)
+                        # ensure numpy array shaped (1, 1280, 1)
+                        arr = np.array(adc, dtype=np.float32)
+                        desired_len = 1280
+                        if arr.ndim == 1:
+                            if arr.shape[0] < desired_len:
+                                pad = desired_len - arr.shape[0]
+                                arr = np.pad(arr, (pad, 0), 'constant')
+                            elif arr.shape[0] > desired_len:
+                                arr = arr[-desired_len:]
+                            arr = arr.reshape(1, desired_len, 1)
+                        else:
+                            # if already has channel dim, try to reshape to (1, desired_len, 1)
+                            arr = arr.reshape(1, desired_len, 1)
+
+                        predictions = model.predict(arr)
+                        predictions = predictions[0]
+                        val = predictions.max()
+                        predictions = int(np.where(predictions == val)[0][0])
+
+                        if val < 0.5: #! change this to lower prediction confidence strictness (?
+                            predictions = 0
+
+
+                        if predictions > 0:
+                            if self.alerta_dispositivo1 != predictions:
+                                self.alerta_dispositivo1 = predictions
+                                popup = ventanitaAlerta(padre = self)
+                                popup.open()
 
                         # update any principal pulse widget if present
                         mapped = DEVICE_UI_MAP.get(device_id)
@@ -1062,12 +1117,7 @@ class ventanitaPuerto(Popup):
                             pass
                         try:
                             if details.get('pulse_label') is not None and ox is not None:
-                                details['pulse_label'].text = f"Pulso: {ox}"
-                        except Exception:
-                            pass
-                        try:
-                            if details.get('pre_label') is not None and ox is not None:
-                                details['pre_label'].text = f"Presión: {ox}"
+                                details['pulse_label'].text = f"Pulso: {hr}"
                         except Exception:
                             pass
 
@@ -1091,11 +1141,6 @@ class ventanitaPuerto(Popup):
                                 try:
                                     if s_lbls.get('lbl_pul') is not None and ox is not None:
                                         s_lbls['lbl_pul'].text = f"Latidos por minuto: {ox}"
-                                except Exception:
-                                    pass
-                                try:
-                                    if s_lbls.get('lbl_pre') is not None and ox is not None:
-                                        s_lbls['lbl_pre'].text = f"Presion: {ox}"
                                 except Exception:
                                     pass
                                 try:
@@ -1175,16 +1220,7 @@ class ventanitaPuerto(Popup):
                 ox = None
                 bat = None
             
-            if ox <= 90 and ox > 88:
-                if self.alerta_dispositivo1 != 13:
-                    self.alerta_dispositivo1 = 13
-                    popup = ventanitaAlerta(padre = self)
-                    popup.open()      
-            elif ox <= 88:
-                if self.alerta_dispositivo1 != 14:
-                    self.alerta_dispositivo1 = 14
-                    popup = ventanitaAlerta(padre = self)
-                    popup.open()
+            
 
             with open('tramas_guardadas.txt', 'a') as f:
                 if raw:
@@ -1224,9 +1260,24 @@ class ventanitaPuerto(Popup):
                 # graphs
                 try:
                     if adc and device_id in DEVICE_GRAPHS:
-                        adc = nk.ecg_clean(adc, sampling_rate = 128) #TODO here
-                        predictions = model.predict(adc)
-                        predictions = int(predictions)
+                        try:
+                            adc = nk.ecg_clean(adc, sampling_rate = 128)
+                            arr = np.array(adc, dtype=np.float32)
+                            desired_len = 1280
+                            if arr.ndim == 1:
+                                if arr.shape[0] < desired_len:
+                                    pad = desired_len - arr.shape[0]
+                                    arr = np.pad(arr, (pad, 0), 'constant')
+                                elif arr.shape[0] > desired_len:
+                                    arr = arr[-desired_len:]
+                                arr = arr.reshape(1, desired_len, 1)
+                            else:
+                                arr = arr.reshape(1, desired_len, 1)
+
+                            predictions = model.predict(arr)
+                            predictions = int(np.asarray(predictions).squeeze())
+                        except Exception:
+                            predictions = 0
 
                         if predictions > 0:
                             if self.alerta_dispositivo1 != predictions:
