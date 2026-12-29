@@ -1,0 +1,1 @@
+Biobit's desktop app, reads data from the uart if it is connected, and shows the patients, analyzes heart rhythm with a machine learning model, and classifies it into one of 12 categories (1 normal, 11 arrhythmias)  
